@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Welcome to Firebase Hosting</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <style>
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+        }
+        table, th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+ <!-- Include FusionCharts library -->
+<script src="https://cdn.fusioncharts.com/fusioncharts/latest/fusioncharts.js"></script>
+<!-- Include FusionCharts charts module -->
+<script src="https://cdn.fusioncharts.com/fusioncharts/latest/fusioncharts.charts.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/4.6.2/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/4.6.2/firebase-database.js"></script>
+    
+    <!-- update the version number as needed -->
+    <script defer src="/__/firebase/10.12.3/firebase-app-compat.js"></script>
+    <!-- include only the Firebase features as you need -->
+    <script defer src="/__/firebase/10.12.3/firebase-auth-compat.js"></script>
+    <script defer src="/__/firebase/10.12.3/firebase-database-compat.js"></script>
+    <script defer src="/__/firebase/10.12.3/firebase-firestore-compat.js"></script>
+    <script defer src="/__/firebase/10.12.3/firebase-functions-compat.js"></script>
+    <script defer src="/__/firebase/10.12.3/firebase-messaging-compat.js"></script>
+    <script defer src="/__/firebase/10.12.3/firebase-storage-compat.js"></script>
+    <script defer src="/__/firebase/10.12.3/firebase-analytics-compat.js"></script>
+    <script defer src="/__/firebase/10.12.3/firebase-remote-config-compat.js"></script>
+    <script defer src="/__/firebase/10.12.3/firebase-performance-compat.js"></script>
+    <!-- 
+      initialize the SDK after all desired features are loaded, set useEmulator to false
+      to avoid connecting the SDK to running emulators.
+    -->
+    <script defer src="/__/firebase/init.js?useEmulator=true"></script>
+
+    <style media="screen">
+      body { background: #ECEFF1; color: rgba(0,0,0,0.87); font-family: Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0; }
+      #message { background: white; max-width: 360px; margin: 100px auto 16px; padding: 32px 24px; border-radius: 3px; }
+      #message h2 { color: #ffa100; font-weight: bold; font-size: 16px; margin: 0 0 8px; }
+      #message h1 { font-size: 22px; font-weight: 300; color: rgba(0,0,0,0.6); margin: 0 0 16px;}
+      #message p { line-height: 140%; margin: 16px 0 24px; font-size: 14px; }
+      #message a { display: block; text-align: center; background: #039be5; text-transform: uppercase; text-decoration: none; color: white; padding: 16px; border-radius: 4px; }
+      #message, #message a { box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); }
+      #load { color: rgba(0,0,0,0.4); text-align: center; font-size: 13px; }
+      @media (max-width: 600px) {
+        body, #message { margin-top: 0; background: white; box-shadow: none; }
+        body { border-top: 16px solid #ffa100; }
+      }
+    </style>
+  </head>
+  <body>
+   
+            <div class="wrap_page">
+                <aside class="side_bar">
+                    <div class="page-name"><p class="page-name-shown">Droplet</p></div>
+                    <hr style="color:black;width:100%;text-align:left;margin: left -10px;">
+                    <hr style="color:black;width:100%;text-align:left;margin-left:0">
+                    <div class="bar_choices">
+                        <p><a class="ad-choice" href="index.html">Dashboard</a></p>
+                    </div>
+                    <hr style="color:black;width:100%;text-align:left;margin-left:0">
+                    <div class="bar_choices">
+                        <p><a class="ad-choice" href="monitors.html">Monitors</a></p>
+                    </div>
+                    <hr style="color:black;width:100%;text-align:left;margin-left:0">
+                    
+                    <div class="bar_choices">
+                        <p><a class="ad-choice" href="statistics.html">Statistics</a></p>
+                    </div>
+                    <hr style="color:black;width:100%;text-align:left;margin-left:0">
+                    <div class="bar_choices">
+                        <p><a class="ad-choice" href="home.html">Log out</a></p>
+                    </div>
+                </aside>
+                <div class="dashboard">
+                    <div class="dashboard_title">
+                        <h1>Statistics</h1>
+                    </div>
+                    <a>Select a record:</a>
+                    <select id="pageSelect" onchange="navigateToPage()" style="width:300px">
+                        <option value="statistics">Calib 30-1</option>
+                        <option value="calib30_2">Calib 30-2</option>
+                        <option value="calib30_3">Calib 30-3</option>
+                        <option value="calib30_4">Calib 30-4</option>
+                        <option value="calib30_5">Calib 30-5</option>
+                        <option value="50_1">Exp 50-1</option>
+                        <option value="50_2">Exp 50-2</option>
+                        <option value="50_3">Exp 50-3</option>
+                        <option value="50_4">Exp 50-4</option>
+                        <option value="50_5">Exp 50-5</option>
+                        <option value="80_1">Exp 80-1</option>
+                        <option value="80_2">Exp 80-2</option>
+                        <option selected value="80_3">Exp 80-3</option>
+                        <option value="80_4">Exp 80-4</option>
+                        <option value="80_5">Exp 80-5</option>
+                        <!-- Add more options as needed -->
+                    </select>
+                
+                    <script>
+                        function navigateToPage() {
+                            var selectElement = document.getElementById("pageSelect");
+                            var selectedPage = selectElement.value;
+                
+                            // Redirect to the selected page
+                            window.location.href = selectedPage + ".html"; // Assumes HTML files for pages
+                        }
+                    </script>
+                    <div class="dashboard_content">
+                        <div class="dashboard_content_name">
+                            <h2>Graphs</h2>
+                        </div>
+                        <div id="dropsPerMinPlot" style="width: 100%; height: 400px;"></div>
+                        <div id="volume" style="width: 100%; height: 400px;"></div>
+                        <div id="drops" style="width: 100%; height: 400px;"></div> 
+
+                          
+
+  
+                    <div class="dashboard_content">
+                        <div class="dashboard_content_name">
+                            <h2>Tables</h2>
+                        </div>
+                        <table>
+                            <caption>Data Table</caption>
+                           
+                                <thead>
+                                  <tr>
+                                    <th>Elapsed Time (s)</th>
+                                    <th>Drops per min</th>
+                                    <th>Total Volume (ml)</th>
+                                    <th>Total Drops</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  <tr>
+                                    <td>0</td>
+                                    <td>79.21</td>
+                                    <td>0.06</td>
+                                    <td>1</td>
+                                  </tr>
+                                  <tr>
+                                    <td>1</td>
+                                    <td>79.21</td>
+                                    <td>0.12</td>
+                                    <td>2</td>
+                                  </tr>
+                                  <tr>
+                                    <td>2</td>
+                                    <td>79.21</td>
+                                    <td>0.18</td>
+                                    <td>3</td>
+                                  </tr>
+                                  <tr>
+                                    <td>3</td>
+                                    <td>79.21</td>
+                                    <td>0.24</td>
+                                    <td>4</td>
+                                  </tr>
+                                  <tr>
+                                    <td>4</td>
+                                    <td>79.21</td>
+                                    <td>0.30</td>
+                                    <td>5</td>
+                                  </tr>
+                                  <tr>
+                                    <td>5</td>
+                                    <td>79.21</td>
+                                    <td>0.36</td>
+                                    <td>6</td>
+                                  </tr>
+                                  <tr>
+                                    <td>6</td>
+                                    <td>79.16</td>
+                                    <td>0.48</td>
+                                    <td>8</td>
+                                  </tr>
+                                  <tr>
+                                    <td>7</td>
+                                    <td>80.11</td>
+                                    <td>0.54</td>
+                                    <td>9</td>
+                                  </tr>
+                                  <tr>
+                                    <td>8</td>
+                                    <td>79.21</td>
+                                    <td>0.60</td>
+                                    <td>10</td>
+                                  </tr>
+                                  <tr>
+                                    <td>9</td>
+                                    <td>79.10</td>
+                                    <td>0.72</td>
+                                    <td>12</td>
+                                  </tr>
+                                  <tr>
+                                    <td>10</td>
+                                    <td>79.10</td>
+                                    <td>0.78</td>
+                                    <td>13</td>
+                                  </tr>
+                                  <tr>
+                                    <td>11</td>
+                                    <td>79.21</td>
+                                    <td>0.84</td>
+                                    <td>14</td>
+                                  </tr>
+                                  <tr>
+                                    <td>12</td>
+                                    <td>79.10</td>
+                                    <td>0.96</td>
+                                    <td>16</td>
+                                  </tr>
+                                  <tr>
+                                    <td>13</td>
+                                    <td>79.10</td>
+                                    <td>1.02</td>
+                                    <td>17</td>
+                                  </tr>
+                                  <tr>
+                                    <td>14</td>
+                                    <td>79.16</td>
+                                    <td>1.08</td>
+                                    <td>18</td>
+                                  </tr>
+                                  <tr>
+                                    <td>15</td>
+                                    <td>79.16</td>
+                                    <td>1.20</td>
+                                    <td>20</td>
+                                  </tr>
+                                  <tr>
+                                    <td>16</td>
+                                    <td>79.10</td>
+                                    <td>1.26</td>
+                                    <td>21</td>
+                                  </tr>
+                                  <tr>
+                                    <td>17</td>
+                                    <td>79.10</td>
+                                    <td>1.32</td>
+                                    <td>22</td>
+                                  </tr>
+                                  <tr>
+                                    <td>18</td>
+                                    <td>79.16</td>
+                                    <td>1.44</td>
+                                    <td>24</td>
+                                  </tr>
+                                  <tr>
+                                    <td>19</td>
+                                    <td>79.10</td>
+                                    <td>1.50</td>
+                                    <td>25</td>
+                                  </tr>
+                                  <tr>
+                                    <td>20</td>
+                                    <td>79.10</td>
+                                    <td>1.56</td>
+                                    <td>26</td>
+                                  </tr>
+                                  <tr>
+                                    <td>21</td>
+                                    <td>79.10</td>
+                                    <td>1.68</td>
+                                    <td>28</td>
+                                  </tr>
+                                  <tr>
+                                    <td>22</td>
+                                    <td>79.10</td>
+                                    <td>1.74</td>
+                                    <td>29</td>
+                                  </tr>
+                                  <tr>
+                                    <td>23</td>
+                                    <td>79.10</td>
+                                    <td>1.80</td>
+                                    <td>30</td>
+                                  </tr>
+                                  <tr>
+                                    <td>24</td>
+                                    <td>79.10</td>
+                                    <td>1.86</td>
+                                    <td>31</td>
+                                  </tr>
+                                  <tr>
+                                    <td>25</td>
+                                    <td>79.21</td>
+                                    <td>1.92</td>
+                                    <td>32</td>
+                                  </tr>
+                                  <tr>
+                                    <td>26</td>
+                                    <td>79.21</td>
+                                    <td>1.98</td>
+                                    <td>33</td>
+                                  </tr>
+                                  <tr>
+                                    <td>27</td>
+                                    <td>79.10</td>
+                                    <td>2.04</td>
+                                    <td>34</td>
+                                  </tr>
+                                  <tr>
+                                    <td>28</td>
+                                    <td>79.21</td>
+                                    <td>2.10</td>
+                                    <td>35</td>
+                                  </tr>
+                                  <tr>
+                                    <td>29</td>
+                                    <td>79.21</td>
+                                    <td>2.16</td>
+                                    <td>36</td>
+                                  </tr>
+                                  <tr>
+                                    <td>30</td>
+                                    <td>79.05</td>
+                                    <td>2.22</td>
+                                    <td>37</td>
+                                  </tr>
+                                  <tr>
+                                    <td>31</td>
+                                    <td>79.16</td>
+                                    <td>2.34</td>
+                                    <td>39</td>
+                                  </tr>
+                                  <tr>
+                                    <td>32</td>
+                                    <td>79.16</td>
+                                    <td>2.40</td>
+                                    <td>40</td>
+                                  </tr>
+                                  <tr>
+                                    <td>33</td>
+                                    <td>79.05</td>
+                                    <td>2.46</td>
+                                    <td>41</td>
+                                  </tr>
+                                  <tr>
+                                    <td>34</td>
+                                    <td>79.10</td>
+                                    <td>2.58</td>
+                                    <td>43</td>
+                                  </tr>
+                                  <tr>
+                                    <td>35</td>
+                                    <td>79.05</td>
+                                    <td>2.64</td>
+                                    <td>44</td>
+                                  </tr>
+                                  <tr>
+                                    <td>36</td>
+                                    <td>79.05</td>
+                                    <td>2.70</td>
+                                    <td>45</td>
+                                  </tr>
+                                  <tr>
+                                    <td>37</td>
+                                    <td>79.00</td>
+                                    <td>2.82</td>
+                                    <td>47</td>
+                                  </tr>
+                                  <tr>
+                                    <td>38</td>
+                                    <td>79.10</td>
+                                    <td>2.88</td>
+                                    <td>48</td>
+                                  </tr>
+                                  <tr>
+                                    <td>39</td>
+                                    <td>79.10</td>
+                                    <td>2.94</td>
+                                    <td>49</td>
+                                  </tr>
+                                  <tr>
+                                    <td>40</td>
+                                    <td>79.05</td>
+                                    <td>3.06</td>
+                                    <td>51</td>
+                                  </tr>
+                                  <tr>
+                                    <td>41</td>
+                                    <td>79.10</td>
+                                    <td>3.12</td>
+                                    <td>52</td>
+                                  </tr>
+                                  <tr>
+                                    <td>42</td>
+                                    <td>79.10</td>
+                                    <td>3.18</td>
+                                    <td>53</td>
+                                  </tr>
+                                  <tr>
+                                    <td>43</td>
+                                    <td>79.00</td>
+                                    <td>3.30</td>
+                                    <td>55</td>
+                                  </tr>
+                                  <tr>
+                                    <td>44</td>
+                                    <td>79.05</td>
+                                    <td>3.36</td>
+                                    <td>56</td>
+                                  </tr>
+                                  <tr>
+                                    <td>45</td>
+                                    <td>79.10</td>
+                                    <td>3.42</td>
+                                    <td>57</td>
+                                  </tr>
+                                  <tr>
+                                    <td>46</td>
+                                    <td>79.10</td>
+                                    <td>3.48</td>
+                                    <td>58</td>
+                                  </tr>
+                                  <tr>
+                                    <td>47</td>
+                                    <td>79.21</td>
+                                    <td>3.54</td>
+                                    <td>59</td>
+                                  </tr>
+                                  <tr>
+                                    <td>48</td>
+                                    <td>79.21</td>
+                                    <td>3.60</td>
+                                    <td>60</td>
+                                  </tr>
+                                  <tr>
+                                    <td>49</td>
+                                    <td>79.10</td>
+                                    <td>3.66</td>
+                                    <td>61</td>
+                                  </tr>
+                                  <tr>
+                                    <td>50</td>
+                                    <td>79.21</td>
+                                    <td>3.72</td>
+                                    <td>62</td>
+                                  </tr>
+                                  <tr>
+                                    <td>51</td>
+                                    <td>79.21</td>
+                                    <td>3.78</td>
+                                    <td>63</td>
+                                  </tr>
+                                  <tr>
+                                    <td>52</td>
+                                    <td>79.10</td>
+                                    <td>3.84</td>
+                                    <td>64</td>
+                                  </tr>
+                                  <tr>
+                                    <td>53</td>
+                                    <td>79.05</td>
+                                    <td>3.96</td>
+                                    <td>66</td>
+                                  </tr>
+                                  <tr>
+                                    <td>54</td>
+                                    <td>79.05</td>
+                                    <td>4.02</td>
+                                    <td>67</td>
+                                  </tr>
+                                  <tr>
+                                    <td>55</td>
+                                    <td>79.05</td>
+                                    <td>4.08</td>
+                                    <td>68</td>
+                                  </tr>
+                                  <tr>
+                                    <td>56</td>
+                                    <td>79.05</td>
+                                    <td>4.20</td>
+                                    <td>70</td>
+                                  </tr>
+                                  <tr>
+                                    <td>57</td>
+                                    <td>79.00</td>
+                                    <td>4.26</td>
+                                    <td>71</td>
+                                  </tr>
+                                  <tr>
+                                    <td>58</td>
+                                    <td>79.00</td>
+                                    <td>4.32</td>
+                                    <td>72</td>
+                                  </tr>
+                                  <tr>
+                                    <td>59</td>
+                                    <td>79.10</td>
+                                    <td>4.44</td>
+                                    <td>74</td>
+                                  </tr>
+                                  <tr>
+                                    <td>60</td>
+                                    <td>79.10</td>
+                                    <td>4.50</td>
+                                    <td>76</td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                              
+                    </div>
+                </div>
+            </div>
+            <script>
+                // Data from your log
+                var data = [
+                { elapsed_time: 0, drops_per_min: 79.21, total_volume_ml: 0.06, total_drops: 1 },
+                { elapsed_time: 1, drops_per_min: 79.21, total_volume_ml: 0.12, total_drops: 2 },
+                { elapsed_time: 2, drops_per_min: 79.21, total_volume_ml: 0.18, total_drops: 3 },
+                { elapsed_time: 3, drops_per_min: 79.21, total_volume_ml: 0.24, total_drops: 4 },
+                { elapsed_time: 4, drops_per_min: 79.21, total_volume_ml: 0.30, total_drops: 5 },
+                { elapsed_time: 5, drops_per_min: 79.21, total_volume_ml: 0.36, total_drops: 6 },
+                { elapsed_time: 6, drops_per_min: 79.16, total_volume_ml: 0.48, total_drops: 8 },
+                { elapsed_time: 7, drops_per_min: 80.11, total_volume_ml: 0.54, total_drops: 9 },
+                { elapsed_time: 8, drops_per_min: 79.21, total_volume_ml: 0.60, total_drops: 10 },
+                { elapsed_time: 9, drops_per_min: 79.10, total_volume_ml: 0.72, total_drops: 12 },
+                { elapsed_time: 10, drops_per_min: 79.10, total_volume_ml: 0.78, total_drops: 13 },
+                { elapsed_time: 11, drops_per_min: 79.21, total_volume_ml: 0.84, total_drops: 14 },
+                { elapsed_time: 12, drops_per_min: 79.10, total_volume_ml: 0.96, total_drops: 16 },
+                { elapsed_time: 13, drops_per_min: 79.10, total_volume_ml: 1.02, total_drops: 17 },
+                { elapsed_time: 14, drops_per_min: 79.16, total_volume_ml: 1.08, total_drops: 18 },
+                { elapsed_time: 15, drops_per_min: 79.16, total_volume_ml: 1.20, total_drops: 20 },
+                { elapsed_time: 16, drops_per_min: 79.10, total_volume_ml: 1.26, total_drops: 21 },
+                { elapsed_time: 17, drops_per_min: 79.10, total_volume_ml: 1.32, total_drops: 22 },
+                { elapsed_time: 18, drops_per_min: 79.16, total_volume_ml: 1.44, total_drops: 24 },
+                { elapsed_time: 19, drops_per_min: 79.10, total_volume_ml: 1.50, total_drops: 25 },
+                { elapsed_time: 20, drops_per_min: 79.10, total_volume_ml: 1.56, total_drops: 26 },
+                { elapsed_time: 21, drops_per_min: 79.10, total_volume_ml: 1.68, total_drops: 28 },
+                { elapsed_time: 22, drops_per_min: 79.10, total_volume_ml: 1.74, total_drops: 29 },
+                { elapsed_time: 23, drops_per_min: 79.10, total_volume_ml: 1.80, total_drops: 30 },
+                { elapsed_time: 24, drops_per_min: 79.10, total_volume_ml: 1.86, total_drops: 31 },
+                { elapsed_time: 25, drops_per_min: 79.21, total_volume_ml: 1.92, total_drops: 32 },
+                { elapsed_time: 26, drops_per_min: 79.21, total_volume_ml: 1.98, total_drops: 33 },
+                { elapsed_time: 27, drops_per_min: 79.10, total_volume_ml: 2.04, total_drops: 34 },
+                { elapsed_time: 28, drops_per_min: 79.21, total_volume_ml: 2.10, total_drops: 35 },
+                { elapsed_time: 29, drops_per_min: 79.21, total_volume_ml: 2.16, total_drops: 36 },
+                { elapsed_time: 30, drops_per_min: 79.05, total_volume_ml: 2.22, total_drops: 37 },
+                { elapsed_time: 31, drops_per_min: 79.16, total_volume_ml: 2.34, total_drops: 39 },
+                { elapsed_time: 32, drops_per_min: 79.16, total_volume_ml: 2.40, total_drops: 40 },
+                { elapsed_time: 33, drops_per_min: 79.05, total_volume_ml: 2.46, total_drops: 41 },
+                { elapsed_time: 34, drops_per_min: 79.10, total_volume_ml: 2.58, total_drops: 43 },
+                { elapsed_time: 35, drops_per_min: 79.05, total_volume_ml: 2.64, total_drops: 44 },
+                { elapsed_time: 36, drops_per_min: 79.05, total_volume_ml: 2.70, total_drops: 45 },
+                { elapsed_time: 37, drops_per_min: 79.00, total_volume_ml: 2.82, total_drops: 47 },
+                { elapsed_time: 38, drops_per_min: 79.10, total_volume_ml: 2.88, total_drops: 48 },
+                { elapsed_time: 39, drops_per_min: 79.10, total_volume_ml: 2.94, total_drops: 49 },
+                { elapsed_time: 40, drops_per_min: 79.05, total_volume_ml: 3.06, total_drops: 51 },
+                { elapsed_time: 41, drops_per_min: 79.10, total_volume_ml: 3.12, total_drops: 52 },
+                { elapsed_time: 42, drops_per_min: 79.10, total_volume_ml: 3.18, total_drops: 53 },
+                { elapsed_time: 43, drops_per_min: 79.00, total_volume_ml: 3.30, total_drops: 55 },
+                { elapsed_time: 44, drops_per_min: 79.05, total_volume_ml: 3.36, total_drops: 56 },
+                { elapsed_time: 45, drops_per_min: 79.10, total_volume_ml: 3.42, total_drops: 57 },
+                { elapsed_time: 46, drops_per_min: 79.10, total_volume_ml: 3.48, total_drops: 58 },
+                { elapsed_time: 47, drops_per_min: 79.21, total_volume_ml: 3.54, total_drops: 59 },
+                { elapsed_time: 48, drops_per_min: 79.21, total_volume_ml: 3.60, total_drops: 60 },
+                { elapsed_time: 49, drops_per_min: 79.10, total_volume_ml: 3.66, total_drops: 61 },
+                { elapsed_time: 50, drops_per_min: 79.21, total_volume_ml: 3.72, total_drops: 62 },
+                { elapsed_time: 51, drops_per_min: 79.21, total_volume_ml: 3.78, total_drops: 63 },
+                { elapsed_time: 52, drops_per_min: 79.10, total_volume_ml: 3.84, total_drops: 64 },
+                { elapsed_time: 53, drops_per_min: 79.05, total_volume_ml: 3.96, total_drops: 66 },
+                { elapsed_time: 54, drops_per_min: 79.05, total_volume_ml: 4.02, total_drops: 67 },
+                { elapsed_time: 55, drops_per_min: 79.05, total_volume_ml: 4.08, total_drops: 68 },
+                { elapsed_time: 56, drops_per_min: 79.05, total_volume_ml: 4.20, total_drops: 70 },
+                { elapsed_time: 57, drops_per_min: 79.00, total_volume_ml: 4.26, total_drops: 71 },
+                { elapsed_time: 58, drops_per_min: 79.00, total_volume_ml: 4.26, total_drops: 71 },
+                { elapsed_time: 59, drops_per_min: 79.05, total_volume_ml: 4.32, total_drops: 72 },
+                { elapsed_time: 60, drops_per_min: 79.10, total_volume_ml: 4.44, total_drops: 74 },
+                { elapsed_time: 61, drops_per_min: 79.10, total_volume_ml: 4.50, total_drops: 76 }
+            ];
+            
+            
+                // Extract data into separate arrays
+                var elapsed_time = data.map(function(item) { return item.elapsed_time; });
+                var drops_per_min = data.map(function(item) { return item.drops_per_min; });
+                var total_volume_ml = data.map(function(item) { return item.total_volume_ml; });
+                var total_drops = data.map(function(item) { return item.total_drops; });
+        
+                // Create traces for each plot
+                var trace1 = {
+                    x: elapsed_time,
+                    y: drops_per_min,
+                    mode: 'lines',
+                    name: 'Drops per Minute'
+                };
+        
+               
+                var trace2 = {
+                    x: elapsed_time,
+                    y: total_volume_ml,
+                    mode: 'lines',
+                    name: 'Total Volume'
+                };
+                var trace3 = {
+                    x: elapsed_time,
+                    y: total_drops,
+                    mode: 'lines',
+                    name: 'Total Drops'
+                };
+        
+               
+                // Define layout for each plot
+                var layout1 = {
+                    title: 'Drops Per Minute over Time',
+                    xaxis: {
+                        title: 'Elapsed Time (s)'
+                    },
+                    yaxis: {
+                        title: 'Drops per Minute'
+                    }
+                };
+                var layout2 = {
+                    title: 'Volume Per Minute over Time',
+                    xaxis: {
+                        title: 'Elapsed Time (s)'
+                    },
+                    yaxis: {
+                        title: 'ml'
+                    }
+                };
+                var layout3 = {
+                    title: 'Drops over Time',
+                    xaxis: {
+                        title: 'Elapsed Time (s)'
+                    },
+                    yaxis: {
+                        title: 'Drops'
+                    }
+                };
+        
+                
+                // Plot each trace with its corresponding layout
+                Plotly.newPlot('dropsPerMinPlot', [trace1], layout1);
+                Plotly.newPlot('volume', [trace2], layout2);
+                Plotly.newPlot('drops', [trace3], layout3);
+               
+            </script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const loadEl = document.querySelector('#load');
+        // // 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
+        // // The Firebase SDK is initialized and available here!
+        //
+        // firebase.auth().onAuthStateChanged(user => { });
+        firebase.database().ref('/Monitor/83 dpm/lan 3').on('value', snapshot => { });
+        // firebase.firestore().doc('/foo/bar').get().then(() => { });
+        // firebase.functions().httpsCallable('yourFunction')().then(() => { });
+        // firebase.messaging().requestPermission().then(() => { });
+        // firebase.storage().ref('/path/to/ref').getDownloadURL().then(() => { });
+        // firebase.analytics(); // call to activate
+        // firebase.analytics().logEvent('tutorial_completed');
+        // firebase.performance(); // call to activate
+        //
+        // // 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
+        const firebaseConfig = {
+            apiKey: "AIzaSyDhSqJ8d4-s_bbWn314xFWnAZIj-KmQFb4",
+            authDomain: "droplet-8c7b4.firebaseapp.com",
+            databaseURL: "https://droplet-8c7b4-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "droplet-8c7b4",
+            storageBucket: "droplet-8c7b4.appspot.com",
+            messagingSenderId: "232771521006",
+            appId: "1:232771521006:web:ffa7b03541e9035c4526ff",
+            measurementId: "G-BN60K1W30K"
+        };
+        
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+        
+        // Reference to your Firebase data
+        const monitorRef = database.ref('Monitor/83 dpm/lan 3');
+        
+        // Listen for changes in the data
+        monitorRef.on('value', snapshot => {
+          // Reference to the table body
+          const tableBody = document.querySelector('#monitorTable tbody');
+          
+          // Clear existing table rows
+          tableBody.innerHTML = '';
+        
+          // Iterate through the data
+          snapshot.forEach(childSnapshot => {
+            const data = childSnapshot.val();
+            const dropsPerMin = data['Drops per min'];
+            const totalVolume = data['Total Volume'];
+        
+            // Create a new row
+            const row = document.createElement('tr');
+            row.innerHTML = `
+              <td>${dropsPerMin}</td>
+              <td>${totalVolume}</td>
+            `;
+        
+            // Append row to the table
+            tableBody.appendChild(row);
+          });
+        });
+
+        try {
+          let app = firebase.app();
+          let features = [
+            'auth', 
+            'database', 
+            'firestore',
+            'functions',
+            'messaging', 
+            'storage', 
+            'analytics', 
+            'remoteConfig',
+            'performance',
+          ].filter(feature => typeof app[feature] === 'function');
+        } catch (e) {
+          console.error(e);
+        }
+      });
+    </script>
+  
+      <script src="https://www.gstatic.com/firebasejs/10.12.3/firebase-app.js"></script>
+      <script src="https://www.gstatic.com/firebasejs/10.12.3/firebase-database.js"></script>
+      
+      <script>
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js";
+        import { getDatabase, set, ref ,push, child, onValue, get, remove} from "https://www.gstatic.com/firebasejs/9.6.1/firebase-database.js";
+      
+      
+        // Initialize Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyDhSqJ8d4-s_bbWn314xFWnAZIj-KmQFb4",
+            authDomain: "droplet-8c7b4.firebaseapp.com",
+            databaseURL: "https://droplet-8c7b4-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "droplet-8c7b4",
+            storageBucket: "droplet-8c7b4.appspot.com",
+            messagingSenderId: "232771521006",
+            appId: "1:232771521006:web:ffa7b03541e9035c4526ff",
+            measurementId: "G-BN60K1W30K"
+        };
+      
+        firebase.initializeApp(firebaseConfig);
+      
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+        // Reference to your Firebase database
+ 
+  var fetchedData = database.ref('/Monitor/83 dpm/lan 3')
+fetchedData.on('value', (snapshot) => {
+    var data = snapshot.val()
+    for (var key in data) {
+        var value = data[key]
+        console.log(value.name);
+        // you can also use object keys
+        console.log(key);
+    }
+})
+   </script>
+      
+  
+  
+  </body>
+</html>

@@ -1,0 +1,508 @@
+body {
+    font-family: 'Helvetica';
+    color: black;
+    text-align: center;
+    height: -webkit-fill-available;
+    width: 100%;
+}
+.nav-bar,.nav-list{
+    height:50px;
+    width:100%;
+    position: fixed;
+    background-color:black;
+    display: flex;
+    text-align: justify;
+}
+.page-name{
+    width: 200px;
+    font-size: 1.3rem;
+    font-weight: 505;
+    position: relative;
+}
+.page-name-shown{
+    padding-left: 10px;
+    margin-left: 8px;
+    margin-top: 12px;
+    background: linear-gradient(to right, rgb(233, 79, 250),rgb(128, 38, 246));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.list-fix{
+    width: 600px;
+    position: relative;
+    text-align: left;
+    display:flex;
+    color: white;
+    list-style: none;
+}
+.list-op{
+    width:120px;
+    position: relative;
+    text-align: left;
+    display:flex;
+    font-weight:400;
+    font-size: 1rem;
+    color: white;
+    text-decoration: none;
+}
+.method{
+    width: 150px;
+    display: flex;
+}
+.page-intro{
+    width: 100%;
+    height:50%;
+}
+.page-purpose{
+    height: 50%;
+}
+.page-intro{
+    background-image: url(img/electronic-banner.jpg);
+}
+.page-def{
+    height:50%;
+    display: flex;
+    text-align: left;
+    padding-top: 50px;
+}
+.page-users{
+    display: flex;
+    padding-top: 0px;
+    height:50%;
+}
+.def-content{
+    padding-left: 50px;
+    padding-right:20px ;
+    width: 50%;
+}
+.def-pic{
+    padding-right: 50px;
+    padding-left: 20px;
+    height: 400px;
+    width: 50%;
+}
+.intro{
+    padding-top:200px;
+    padding-bottom:150px;
+    padding-left:60px;
+    padding-right:60px;
+    color: white;
+    font-size: 1.5rem;
+}
+.user-pic{
+    width: 300px;
+    height: 300px;
+    padding: 20px;
+}
+.user-cont{
+    padding-right: 50px;
+    text-align: left;
+    padding-left: 15px;
+}
+.page-purpose{
+    height: 20%;
+}
+.purpose-main{
+    text-align: left;
+    padding-left: 50px;
+}
+.purpose-list{
+    display: flex;
+}
+.purpose-content{
+    width:14%;
+    padding: 20px;
+    text-align: left;
+}
+.pur-pic{
+    padding: 20px;
+}
+.info{
+    display:flex;
+}
+.footer-list{
+    list-style: none;
+}
+.info-detail-cont{
+    text-align: left;
+}
+footer{
+    background-color: gray;
+    color:white;
+}
+.info-detail{
+    width: 50%;
+    padding-left: 50px;
+}
+.info-contact{
+    width: 50%;
+}
+.info-detail-main,.info-contact-main{
+    text-align: left;
+}
+.info-contact-cont{
+    height:50px;
+}
+.contact-icon{
+    height:50px;
+    display: flex;
+}
+.contact-icon-list{
+    display: flex;
+    list-style: none;
+}
+.icon-list{
+    height:50px;
+    padding-left: 10px;
+}
+.wrap_page{
+    display: flex;   
+    flex-direction: row;
+    position: relative;
+}
+.wrap_home{
+    height: 100%;
+}
+.side_bar{
+    background-color: rgb(251, 223, 249);
+    color: white;
+    width: auto;
+    height:auto;
+    overflow-y: auto;
+}
+.dashboard{
+    background: white;
+    height: -webkit-fit-content;
+    width: -webkit-fill-available;
+    text-align: left;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+}
+.ad_name,.bar_choices{
+    text-align: left;
+    padding-left: 20px;
+}
+.dashboard_content{
+    position: relative;
+}
+.dashboard_content_pic{
+    display: flex;
+    position: relative;
+}
+.dashboard_content_pic_1{
+    width: 40%;
+    border-radius: 30px;
+    height: 100px;
+    background-image: url(img/pat.jpg);
+    background-size: cover;
+    padding: 10px;
+    margin: 10px;
+}
+.dashboard_content_pic_2{
+    width: 40%;
+    border-radius: 30px;
+    height: 100px;
+    background-image: url(img/bluelig.jpeg);
+    background-size: cover;
+    padding: 10px;
+    margin: 10px;
+}
+.pic_num{
+    position: relative;
+    width: 25%;
+    height: 100px;
+    text-align: center;
+    color: black;
+}
+.pic_num_ord{
+    position: absolute;
+    font-size: 3.2rem;
+    font-weight: 900;
+}
+.pic_num_con{
+    position:absolute;
+    padding: 50px;
+}
+.acc_opt{
+    display: flex;
+}
+.acc_opt_detail{
+    border: 1px solid gray;
+    border-radius: 30px;
+    background-color: rgb(213, 212, 212);
+    color:black;
+    padding: 3px;
+    margin: 6px;
+    overflow-y: auto;
+}
+.acc_patients{
+    height: 400px;
+    overflow-y: auto;
+    display: flex;
+}
+.table_pat{
+    border: 1px solid gray;
+    border-radius: 10px;
+    border-collapse: collapse;
+    width: 100%;
+}
+tr{
+    height:50px;
+}
+td{
+    border: 1px solid gray;
+    border-radius: 10px;
+    padding: 20px;
+}
+.option_header{
+
+}
+.opt_h{
+    font-size: medium;
+    border-radius: 10px;
+    padding: 10px;
+    background-color: rgb(50, 98, 241);
+    color: white;
+}
+.opt_h2{
+    font-size: medium;
+    padding: 10px;
+}
+.opt_r{
+    font-size: medium;
+    float: right;
+    padding-right: 100px;
+}
+.opt_l{
+    font-size: medium;
+    float: left;
+    padding-right: 100px;
+}
+a{
+    text-decoration: none;
+    color: black;
+}
+.add_opt_h,.add_op{
+    font-size: medium;
+    padding: 10px;
+    font-size: medium;
+}
+.submit{
+    padding: 10px;
+    margin: 30px;
+    width: 100px;
+    border-radius: 10px;
+    font-size: medium;
+    background-color: rgb(50, 98, 241);
+    color: white;
+}
+.btn_ctl{
+    display: flex;
+    flex-direction: row;
+}
+button {
+    outline:none;
+    font-family:'helvetica neue' sans-serif; font-size:1.5em;
+    color:hsla(350,0%,100%,1); text-shadow:-1px -1px 1px hsla(350,0%,0%,0.7), 1px 1px 1px hsla(350,0%,100%,0.3);
+    display:block; margin-top: -50px;
+    margin-left: 70px; padding:23px 37px 25px 35px;
+    cursor:pointer;
+    background-color:hsla(350,80%,10%,1);
+    background-image:
+      linear-gradient(273deg,hsla(350,80%,60%,1) 30%, hsla(350,80%,50%,1) 40%)
+    ;
+    border:none; border-radius:50%;
+    width:150px;
+    height:150px;
+    box-shadow:
+      inset 0px 0px 1px 1px hsla(350,80%,30%,0.9),
+      inset 0px 0px 2px 3px hsla(350,80%,50%,0.9),
+      inset 1px 1px 1px 4px hsla(350,80%,100%,0.8),
+      inset 0px 0px 2px 7px hsla(350,80%,60%,0.8),
+      inset 0px 0px 4px 10px hsla(350,80%,50%,0.9),
+      8px 10px 2px 6px hsla(350,80%,20%,0.55),
+      0px 0px 3px 2px hsla(350,80%,40%,0.9),
+      0px 0px 2px 6px hsla(350,80%,50%,0.9),
+      /*0px 0px 2px 3px hsla(350,80%,60%,0.9),*/
+      -1px -1px 1px 6px hsla(350,80%,100%,0.9),
+      /*0px 0px 2px 8px hsla(350,80%,60%,0.9),*/
+      0px 0px 2px 11px hsla(350,80%,50%,0.9),
+      0px 0px 1px 12px hsla(350,80%,40%,0.9),
+      1px 3px 14px 14px hsla(350,80%,0%,0.4)
+    ;
+  }
+  
+  button:active {
+    color:hsla(350,0%,85%,1); padding:26px 34px 22px 38px;
+    background-image:
+      linear-gradient(273deg,hsla(350,80%,50%,1) 50%, hsla(350,80%,55%,1) 60%)
+    ;
+    box-shadow:
+      inset 3px 4px 3px 2px hsla(350,80%,20%,0.55),
+      inset 0px 0px 1px 1px hsla(350,80%,30%,0.9),
+      inset -1px -1px 2px 3px hsla(350,80%,50%,0.9),
+      inset -2px -2px 1px 3px hsla(350,80%,100%,0.8),
+      inset 0px 0px 2px 7px hsla(350,80%,60%,0.8),
+      inset 0px 0px 3px 10px hsla(350,80%,50%,0.9),
+      
+      0px 0px 3px 2px hsla(350,80%,40%,0.9),
+      0px 0px 2px 6px hsla(350,80%,50%,0.9),
+      /*0px 0px 2px 3px hsla(350,80%,60%,0.9),*/
+      -1px -1px 1px 6px hsla(350,80%,100%,0.9),
+      /*0px 0px 2px 8px hsla(350,80%,60%,0.9),*/
+      0px 0px 2px 11px hsla(350,80%,50%,0.9),
+      0px 0px 1px 12px hsla(350,80%,40%,0.9),
+      1px 3px 14px 14px hsla(350,80%,0%,0.4)
+    ;
+  }
+  
+  @-webkit-keyframes pulse-bg  
+  {
+  0% {background-color: #ff2d2d;} 
+  100% {background-color: #2c3e50;}
+  }
+.vial{
+    height: 150px;
+    width: 150px;
+    padding: initial;
+margin-left: 70px;  
+margin-top: 100px;
+}
+.perspective{
+  
+}
+
+#speaker{
+    position: relative;
+  width: 150px;
+  height: 150px;
+  border-radius: 100%;
+	background: -webkit-radial-gradient(ellipse cover,
+	#494949 0%,
+    
+	#727272 40%,
+	#494949 41%,
+	#727272 43%,
+    
+	#727272 45%,
+	#494949 46%,
+	#727272 48%,
+
+	#727272 50%,
+	#494949 51%,
+	#727272 53%,
+
+	#727272 55%,
+	#494949 56%,
+	#727272 58%,
+
+	#727272 60%,
+	#494949 61%,
+	#727272 63%,
+
+	#494949 100%)
+;
+    -webkit-box-shadow: inset hsla(0,0%,15%,  1) 0  0px 0px 4px,    /* border */  
+                        inset hsla(0,0%,15%, .8) 0 -1px 5px 4px,    /* soft SD */  
+                        inset hsla(0,0%,0%, .25) 0 -1px 0px 7px,    /* bottom SD */  
+                        inset hsla(0,0%,100%,.7) 0  2px 1px 7px,    /* top HL */  
+  
+                              hsla(0,0%, 0%,.15) 0 -5px 6px 4px,    /* outer SD */  
+                              hsla(0,0%,100%,.5) 0  5px 6px 4px;    /* outer HL */ 
+  
+
+  top: 50%;
+  left: 50%;
+  margin-left: -100px;
+  margin-top: -100px;
+	-webkit-animation: speakeasy 0.4s; /* Safari and Chrome */
+  -webkit-animation-iteration-count: infinite;
+  
+  
+}
+
+#cone{
+	background: -webkit-radial-gradient(center, ellipse cover, #494949 0%,#2b2b2b 100%);
+  box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.8), 0 0 1px 1px rgba(0, 0, 0, 0.7);
+  width: 50px;
+  height: 50px;
+  border-radius: 100%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin-left: -25px;
+  margin-top: -25px;
+}
+
+@-webkit-keyframes speakeasy /* Safari and Chrome */
+{
+	0%   {-webkit-transform: scale(1.0);}
+	20%  {-webkit-transform: scale(1.075);}
+	100%  {-webkit-transform: scale(1.0);}
+}
+.cup {
+    width: 100px;
+    margin-top: -153px;
+    height: 150px; /* Adjust height as needed */
+    margin-left: 108px;
+    position: relative;
+    overflow: hidden;
+    background-color: #fff; /* Background color of the cup */
+    border-radius: 4mm;
+  }
+  
+  .water {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    background-image: linear-gradient(to top, rgba(0, 154, 230, 0.8), transparent); /* Gradient color for water */
+    transition: height 2s ease; /* Smooth transition for height change */
+  }
+  
+  .vial {
+    position: relative;
+    z-index: 1; /* Ensure the cup image stays above the water */
+    
+  }
+  
+  .cup:hover .water {
+    height: 100%; /* Fills the cup with water on hover */
+  }
+  .data{
+    margin-top: 140px;
+    margin-left: 80px;
+    
+  }
+  .data2{
+    margin-left: 80px;
+    
+  }
+  .scroll-container {
+    width: 100%; /* Adjust container width as needed */
+    overflow-x: auto; /* Enable horizontal scrolling */
+    white-space: nowrap; /* Prevents items from wrapping */
+  }
+  
+  .scroll-content {
+    display: flex;
+    padding: 10px; /* Padding around the content */
+  }
+  
+  .graph-box {
+    border-radius: 1cm;
+    flex: 0 0 auto; /* Ensures boxes do not grow or shrink */
+    width: 220px; /* Fixed width of each graph box */
+    height: 200px; /* Fixed height of each graph box */
+    margin-right: 10px; /* Space between graph boxes */
+    padding: 10px; /* Padding inside each graph box */
+    background-color: rgb(214, 246, 254); /* Background color of each graph box */
+    box-sizing: border-box; /* Include padding and border in width calculation */
+  }
+  .dataContainer{
+    height:300px;
+    width: 400px;
+  }
+  
